@@ -1,0 +1,370 @@
+type SvgProps = { className?: string };
+
+export function IcoNguoi({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-nguoi-g" x1="6" y1="4" x2="38" y2="44" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#c8eaf8" />
+          <stop offset="1" stopColor="#48b2cc" />
+        </linearGradient>
+      </defs>
+      <circle cx="22" cy="14" r="9" fill="url(#ico-nguoi-g)" opacity="0.9" />
+      <path d="M7 40C7 30 37 30 37 40" stroke="none" fill="url(#ico-nguoi-g)" />
+      <ellipse cx="22" cy="40" rx="15" ry="7" fill="url(#ico-nguoi-g)" opacity="0.85" />
+    </svg>
+  );
+}
+
+export function IcoThemNguoi({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 48 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-them-nguoi-g" x1="4" y1="4" x2="36" y2="44" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#c8eaf8" />
+          <stop offset="1" stopColor="#48b2cc" />
+        </linearGradient>
+        <linearGradient id="ico-them-nguoi-g2" x1="32" y1="6" x2="48" y2="24" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#b0f0e4" />
+          <stop offset="1" stopColor="#2dbfab" />
+        </linearGradient>
+      </defs>
+      <circle cx="19" cy="14" r="9" fill="url(#ico-them-nguoi-g)" opacity="0.85" />
+      <ellipse cx="19" cy="40" rx="15" ry="7" fill="url(#ico-them-nguoi-g)" opacity="0.8" />
+      <circle cx="38" cy="15" r="9" fill="url(#ico-them-nguoi-g2)" />
+      <line x1="38" y1="10" x2="38" y2="20" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+      <line x1="33" y1="15" x2="43" y2="15" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IcoThemChu({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 52 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-them-chu-g" x1="4" y1="4" x2="36" y2="44" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#c8eaf8" />
+          <stop offset="1" stopColor="#48b2cc" />
+        </linearGradient>
+        <linearGradient id="ico-them-chu-g2" x1="30" y1="0" x2="52" y2="22" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#b6f2d0" />
+          <stop offset="1" stopColor="#22c98a" />
+        </linearGradient>
+      </defs>
+      <circle cx="19" cy="14" r="9" fill="url(#ico-them-chu-g)" opacity="0.85" />
+      <ellipse cx="19" cy="40" rx="15" ry="7" fill="url(#ico-them-chu-g)" opacity="0.8" />
+      <circle cx="40" cy="14" r="10" fill="url(#ico-them-chu-g2)" />
+      <line x1="40" y1="9" x2="40" y2="19" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+      <line x1="35" y1="14" x2="45" y2="14" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M40 3 C40 3 36 0 34 3 C33 6 35 8 37 7 C38 6 38 4 40 3Z" fill="#22c98a" opacity="0.9" />
+      <path d="M40 3 C40 3 44 0 46 3 C47 6 45 8 43 7 C42 6 42 4 40 3Z" fill="#22c98a" opacity="0.7" />
+    </svg>
+  );
+}
+
+export function IcoCaiDat({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-caidat-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#c0e8f6" />
+          <stop offset="1" stopColor="#3db5cd" />
+        </linearGradient>
+      </defs>
+      <line x1="8" y1="14" x2="36" y2="14" stroke="url(#ico-caidat-g)" strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="26" cy="14" r="4.5" fill="white" stroke="url(#ico-caidat-g)" strokeWidth="3" />
+      <line x1="8" y1="26" x2="36" y2="26" stroke="url(#ico-caidat-g)" strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="18" cy="26" r="4.5" fill="white" stroke="url(#ico-caidat-g)" strokeWidth="3" />
+    </svg>
+  );
+}
+
+export function IcoThongTin({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-thongtin-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#b6e8f8" />
+          <stop offset="1" stopColor="#35afc8" />
+        </linearGradient>
+      </defs>
+      <circle cx="22" cy="22" r="18" stroke="url(#ico-thongtin-g)" strokeWidth="3" fill="none" />
+      <circle cx="22" cy="14" r="2.5" fill="url(#ico-thongtin-g)" />
+      <line x1="22" y1="20" x2="22" y2="32" stroke="url(#ico-thongtin-g)" strokeWidth="3.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IcoBaoMat({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-baomat-g" x1="6" y1="4" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#c2eaf6" />
+          <stop offset="1" stopColor="#3ab4ca" />
+        </linearGradient>
+      </defs>
+      <path d="M22 4 L8 10 L8 22 C8 31 14.5 38.5 22 41 C29.5 38.5 36 31 36 22 L36 10 Z" fill="url(#ico-baomat-g)" opacity="0.85" />
+      <path d="M15 22 L20 27 L30 17" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function IcoBaomatOff({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-baomatoff-g" x1="6" y1="4" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#dde0e4" />
+          <stop offset="1" stopColor="#9aa4ae" />
+        </linearGradient>
+      </defs>
+      <path d="M22 4 L8 10 L8 22 C8 31 14.5 38.5 22 41 C29.5 38.5 36 31 36 22 L36 10 Z" fill="url(#ico-baomatoff-g)" opacity="0.7" />
+      <line x1="15" y1="15" x2="29" y2="29" stroke="white" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IcoLichSu({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-lichsu-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#c2eaf8" />
+          <stop offset="1" stopColor="#3db8cc" />
+        </linearGradient>
+      </defs>
+      <circle cx="22" cy="22" r="17" stroke="url(#ico-lichsu-g)" strokeWidth="3" fill="none" />
+      <polyline points="22,12 22,22 30,26" stroke="url(#ico-lichsu-g)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M7 8 C11 4 7 4 7 8" stroke="url(#ico-lichsu-g)" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+      <circle cx="7" cy="8" r="2.5" fill="url(#ico-lichsu-g)" />
+    </svg>
+  );
+}
+
+export function IcoTinhTong({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-tinhtong-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#b8e8f6" />
+          <stop offset="1" stopColor="#35b5c8" />
+        </linearGradient>
+      </defs>
+      <rect x="6" y="6" width="32" height="32" rx="8" fill="url(#ico-tinhtong-g)" opacity="0.2" stroke="url(#ico-tinhtong-g)" strokeWidth="2.5" />
+      <line x1="15" y1="16" x2="21" y2="16" stroke="url(#ico-tinhtong-g)" strokeWidth="2.5" strokeLinecap="round" />
+      <line x1="18" y1="13" x2="18" y2="19" stroke="url(#ico-tinhtong-g)" strokeWidth="2.5" strokeLinecap="round" />
+      <line x1="23" y1="16" x2="29" y2="16" stroke="url(#ico-tinhtong-g)" strokeWidth="2.5" strokeLinecap="round" />
+      <line x1="15" y1="28" x2="22" y2="28" stroke="url(#ico-tinhtong-g)" strokeWidth="2.5" strokeLinecap="round" />
+      <line x1="15" y1="33" x2="22" y2="33" stroke="url(#ico-tinhtong-g)" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="27" cy="30.5" r="5.5" fill="url(#ico-tinhtong-g)" opacity="0.9" />
+      <path d="M24.5 30.5 L26.5 32.5 L30 28.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function IcoNha({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-nha-g" x1="4" y1="4" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#cceef9" />
+          <stop offset="1" stopColor="#42b8d0" />
+        </linearGradient>
+      </defs>
+      <path d="M6 22 L22 8 L38 22" fill="url(#ico-nha-g)" opacity="0.7" />
+      <path d="M10 20 L10 38 L34 38 L34 20 L22 10 Z" fill="url(#ico-nha-g)" opacity="0.9" />
+      <rect x="17" y="26" width="10" height="12" rx="2.5" fill="white" opacity="0.75" />
+    </svg>
+  );
+}
+
+export function IcoMenu({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-menu-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#b8e8f8" />
+          <stop offset="1" stopColor="#38b5cb" />
+        </linearGradient>
+      </defs>
+      <rect x="6" y="6" width="32" height="32" rx="8" fill="url(#ico-menu-g)" opacity="0.18" stroke="url(#ico-menu-g)" strokeWidth="2" />
+      <line x1="13" y1="16" x2="31" y2="16" stroke="url(#ico-menu-g)" strokeWidth="3" strokeLinecap="round" />
+      <line x1="13" y1="22" x2="31" y2="22" stroke="url(#ico-menu-g)" strokeWidth="3" strokeLinecap="round" />
+      <line x1="13" y1="28" x2="24" y2="28" stroke="url(#ico-menu-g)" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IcoHomNay({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-homnay-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#b8eaf8" />
+          <stop offset="1" stopColor="#38bac8" />
+        </linearGradient>
+      </defs>
+      <rect x="6" y="10" width="32" height="28" rx="7" fill="url(#ico-homnay-g)" opacity="0.2" stroke="url(#ico-homnay-g)" strokeWidth="2.5" />
+      <line x1="6" y1="18" x2="38" y2="18" stroke="url(#ico-homnay-g)" strokeWidth="2" />
+      <circle cx="15" cy="7" r="2.5" fill="url(#ico-homnay-g)" />
+      <circle cx="29" cy="7" r="2.5" fill="url(#ico-homnay-g)" />
+      <text x="22" y="33" textAnchor="middle" fontSize="12" fontWeight="800" fill="url(#ico-homnay-g)" fontFamily="system-ui">24</text>
+    </svg>
+  );
+}
+
+export function IcoLich({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-lich-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#b8eaf8" />
+          <stop offset="1" stopColor="#38bac8" />
+        </linearGradient>
+      </defs>
+      <rect x="6" y="10" width="32" height="28" rx="7" fill="url(#ico-lich-g)" opacity="0.2" stroke="url(#ico-lich-g)" strokeWidth="2.5" />
+      <line x1="6" y1="18" x2="38" y2="18" stroke="url(#ico-lich-g)" strokeWidth="2" />
+      <circle cx="15" cy="7" r="2.5" fill="url(#ico-lich-g)" />
+      <circle cx="29" cy="7" r="2.5" fill="url(#ico-lich-g)" />
+      {[14,22,30].map(x => [24,31].map(y => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="2" fill="url(#ico-lich-g)" />
+      )))}
+    </svg>
+  );
+}
+
+export function IcoXuatDuLieu({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-xuat-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#b0f0e0" />
+          <stop offset="1" stopColor="#22c98a" />
+        </linearGradient>
+      </defs>
+      <path d="M22 28 L22 10" stroke="url(#ico-xuat-g)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M15 17 L22 10 L29 17" stroke="url(#ico-xuat-g)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M10 32 L10 38 L34 38 L34 32" stroke="url(#ico-xuat-g)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </svg>
+  );
+}
+
+export function IcoNhapDuLieu({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-nhap-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#c8d8fa" />
+          <stop offset="1" stopColor="#5580e8" />
+        </linearGradient>
+      </defs>
+      <path d="M22 14 L22 32" stroke="url(#ico-nhap-g)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M15 25 L22 32 L29 25" stroke="url(#ico-nhap-g)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M10 32 L10 38 L34 38 L34 32" stroke="url(#ico-nhap-g)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </svg>
+  );
+}
+
+export function IcoCongViec({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-congviec-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#b8f0e0" />
+          <stop offset="1" stopColor="#22c49a" />
+        </linearGradient>
+      </defs>
+      <rect x="8" y="14" width="28" height="22" rx="5" fill="url(#ico-congviec-g)" opacity="0.85" />
+      <rect x="15" y="8" width="14" height="8" rx="3" fill="url(#ico-congviec-g)" opacity="0.6" />
+      <line x1="15" y1="24" x2="29" y2="24" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+      <line x1="15" y1="30" x2="24" y2="30" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IcoKetHop({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-kethop-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#d0c0fa" />
+          <stop offset="1" stopColor="#7c3aed" />
+        </linearGradient>
+      </defs>
+      <rect x="6" y="22" width="32" height="14" rx="5" fill="url(#ico-kethop-g)" opacity="0.5" />
+      <rect x="6" y="14" width="32" height="14" rx="5" fill="url(#ico-kethop-g)" opacity="0.7" />
+      <rect x="6" y="8" width="32" height="14" rx="5" fill="url(#ico-kethop-g)" opacity="0.95" />
+    </svg>
+  );
+}
+
+export function IcoKhoa({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-khoa-g" x1="4" y1="4" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#c8eaf6" />
+          <stop offset="1" stopColor="#3ab4cc" />
+        </linearGradient>
+      </defs>
+      <path d="M14 20 L14 16 C14 10 30 10 30 16 L30 20" stroke="url(#ico-khoa-g)" strokeWidth="3" strokeLinecap="round" fill="none" />
+      <rect x="9" y="20" width="26" height="18" rx="6" fill="url(#ico-khoa-g)" opacity="0.85" />
+      <circle cx="22" cy="30" r="3.5" fill="white" opacity="0.85" />
+      <line x1="22" y1="30" x2="22" y2="35" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IcoMatTroi({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-mattoi-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#fde68a" />
+          <stop offset="1" stopColor="#f59e0b" />
+        </linearGradient>
+      </defs>
+      <circle cx="22" cy="22" r="8.5" fill="url(#ico-mattoi-g)" />
+      {[0,45,90,135,180,225,270,315].map(deg => {
+        const rad = (deg * Math.PI) / 180;
+        const x1 = 22 + Math.cos(rad) * 12;
+        const y1 = 22 + Math.sin(rad) * 12;
+        const x2 = 22 + Math.cos(rad) * 15.5;
+        const y2 = 22 + Math.sin(rad) * 15.5;
+        return <line key={deg} x1={x1} y1={y1} x2={x2} y2={y2} stroke="url(#ico-mattoi-g)" strokeWidth="2.5" strokeLinecap="round" />;
+      })}
+    </svg>
+  );
+}
+
+export function IcoMatTrang({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-mattrang-g" x1="8" y1="4" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#e0e8ff" />
+          <stop offset="1" stopColor="#818cf8" />
+        </linearGradient>
+      </defs>
+      <path d="M30 22 A14 14 0 1 1 22 8 A10 10 0 0 0 30 22Z" fill="url(#ico-mattrang-g)" />
+    </svg>
+  );
+}
+
+export function IcoMauSac({ className = "w-6 h-6" }: SvgProps) {
+  return (
+    <svg viewBox="0 0 44 44" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ico-mausac-g" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#c8eaf8" />
+          <stop offset="1" stopColor="#38b5cb" />
+        </linearGradient>
+      </defs>
+      <circle cx="22" cy="22" r="15" stroke="url(#ico-mausac-g)" strokeWidth="2.5" fill="none" />
+      <circle cx="15" cy="18" r="5" fill="#f87171" opacity="0.85" />
+      <circle cx="29" cy="18" r="5" fill="#34d399" opacity="0.85" />
+      <circle cx="22" cy="29" r="5" fill="#60a5fa" opacity="0.85" />
+    </svg>
+  );
+}

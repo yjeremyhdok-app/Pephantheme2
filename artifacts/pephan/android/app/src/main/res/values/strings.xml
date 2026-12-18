@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PEPHAN</string>
+    <string name="title_activity_main">PEPHAN</string>
+    <string name="package_name">com.yjorimhdok.pephan</string>
+    <string name="custom_url_scheme">com.yjorimhdok.pephan</string>
+</resources>

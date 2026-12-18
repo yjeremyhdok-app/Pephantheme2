@@ -1,0 +1,511 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant landscape (@media (orientation: landscape) and (max-height: 500px));
+
+/* ═══════════════════════════════════════════════════
+   CORNER NOOK CENTRALIZED DESIGN TOKENS (DESIGN.md)
+   Cool mist-grey canvas · Borderless white surfaces
+   Heavy rounded headings · Single tomato accent
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  /* Corner Nook raw tokens — Light */
+  --cn-canvas: #ECEEF2;
+  --cn-surface: #FFFFFF;
+  --cn-well: #E1E4EA;
+  --cn-hairline: #D9DCE3;
+  --cn-ink: #15171C;
+  --cn-ink-inverse: #FFFFFF;
+  --cn-text: #2A2D34;
+  --cn-secondary: #6A6F7A;
+  --cn-tertiary: #A3A8B2;
+  --cn-accent: #FF5533;
+  --cn-accent-soft: #FFE2DA;
+
+  /* Ink hero card stays dark on light canvas */
+  --cn-card-ink-bg: #15171C;
+  --cn-card-ink-fg: #FFFFFF;
+  --cn-card-ink-muted: rgba(255, 255, 255, 0.62);
+
+  /* Dock is the only element allowed a soft shadow */
+  --cn-dock-shadow: 0 10px 22px rgba(21, 23, 28, 0.10);
+
+  /* Six avatar pastels (avatars only) */
+  --cn-friend-butter: #F8D66B;
+  --cn-friend-sky: #9CC7FF;
+  --cn-friend-mint: #9EE2C1;
+  --cn-friend-lilac: #CDBBFF;
+  --cn-friend-peach: #FFB999;
+  --cn-friend-rose: #FFA3BB;
+
+  /* Semantic Shadcn/Tailwind mappings -> Corner Nook */
+  --background: 220 18% 94%;          /* #ECEEF2 */
+  --foreground: 223 14% 10%;          /* #15171C */
+  --border: 222 14% 87%;              /* #D9DCE3 */
+  --input: 220 16% 90%;               /* #E1E4EA */
+  --ring: 10 100% 60%;                /* #FF5533 */
+
+  --card: 0 0% 100%;                  /* #FFFFFF */
+  --card-foreground: 223 14% 10%;     /* #15171C */
+  --card-border: 222 14% 87%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 223 14% 10%;
+  --popover-border: 222 14% 87%;
+
+  --primary: 223 14% 10%;             /* #15171C Ink */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 220 16% 90%;           /* #E1E4EA Well */
+  --secondary-foreground: 223 11% 18%; /* #2A2D34 */
+
+  --muted: 220 16% 90%;               /* #E1E4EA */
+  --muted-foreground: 221 7% 45%;     /* #6A6F7A */
+
+  --accent: 10 100% 60%;              /* #FF5533 Tomato */
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 10 100% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --radius: 1.875rem;                 /* 30px Corner Nook card radius */
+  --nav-bg: #FFFFFF;
+  --nav-glass-bg: rgba(255, 255, 255, 0.96);
+
+  --shadow-subtle: none;
+  --shadow-floating: 0 10px 22px rgba(21, 23, 28, 0.10);
+}
+
+/* ── Dark Mode Tokens (DESIGN.md dark palette) ─────── */
+html.dark {
+  --cn-canvas: #0F1114;
+  --cn-surface: #1B1E23;
+  --cn-well: #262A31;
+  --cn-hairline: #2F343C;
+  --cn-ink: #F3F4F6;
+  --cn-ink-inverse: #0F1114;
+  --cn-text: #DFE1E6;
+  --cn-secondary: #9499A3;
+  --cn-tertiary: #636872;
+  --cn-accent: #FF6A4A;
+  --cn-accent-soft: #47211A;
+
+  /* Elevated dark ink hero card */
+  --cn-card-ink-bg: #23272F;
+  --cn-card-ink-fg: #F3F4F6;
+  --cn-card-ink-muted: rgba(243, 244, 246, 0.62);
+
+  --cn-dock-shadow: 0 12px 28px rgba(0, 0, 0, 0.50);
+
+  --background: 216 14% 7%;           /* #0F1114 */
+  --foreground: 220 14% 96%;          /* #F3F4F6 */
+  --border: 218 12% 21%;              /* #2F343C */
+  --input: 218 12% 17%;               /* #262A31 */
+  --ring: 11 100% 65%;                /* #FF6A4A */
+
+  --card: 218 13% 12%;                /* #1B1E23 */
+  --card-foreground: 220 14% 96%;
+  --card-border: 218 12% 21%;
+
+  --popover: 218 13% 12%;
+  --popover-foreground: 220 14% 96%;
+  --popover-border: 218 12% 21%;
+
+  --primary: 220 14% 96%;             /* #F3F4F6 */
+  --primary-foreground: 216 14% 7%;
+
+  --secondary: 218 12% 17%;           /* #262A31 */
+  --secondary-foreground: 222 10% 89%; /* #DFE1E6 */
+
+  --muted: 218 12% 17%;
+  --muted-foreground: 220 8% 61%;     /* #9499A3 */
+
+  --accent: 11 100% 65%;              /* #FF6A4A */
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 11 100% 65%;
+  --destructive-foreground: 0 0% 100%;
+
+  --nav-bg: #1B1E23;
+  --nav-glass-bg: rgba(27, 30, 35, 0.96);
+}
+
+/* Keep Corner Nook canvas/surfaces consistent across legacy OS theme attributes */
+[data-os-theme] {
+  --background: 220 18% 94%;
+  --card: 0 0% 100%;
+  --muted: 220 16% 90%;
+  --border: 222 14% 87%;
+  --primary: 223 14% 10%;
+  --accent: 10 100% 60%;
+  --ring: 10 100% 60%;
+  --radius: 1.875rem;
+}
+html.dark[data-os-theme] {
+  --background: 216 14% 7%;
+  --card: 218 13% 12%;
+  --muted: 218 12% 17%;
+  --border: 218 12% 21%;
+  --primary: 220 14% 96%;
+  --accent: 11 100% 65%;
+  --ring: 11 100% 65%;
+}
+
+@theme inline {
+  --color-background: var(--cn-canvas);
+  --color-foreground: var(--cn-ink);
+  --color-border: var(--cn-hairline);
+  --color-input: var(--cn-well);
+  --color-ring: var(--cn-accent);
+
+  --color-card: var(--cn-surface);
+  --color-card-foreground: var(--cn-ink);
+  --color-card-border: transparent;
+
+  --color-popover: var(--cn-surface);
+  --color-popover-foreground: var(--cn-ink);
+  --color-popover-border: var(--cn-hairline);
+
+  --color-primary: var(--cn-ink);
+  --color-primary-foreground: var(--cn-ink-inverse);
+
+  --color-secondary: var(--cn-well);
+  --color-secondary-foreground: var(--cn-text);
+
+  --color-muted: var(--cn-well);
+  --color-muted-foreground: var(--cn-secondary);
+
+  --color-accent: var(--cn-accent);
+  --color-accent-foreground: #FFFFFF;
+
+  --color-destructive: var(--cn-accent);
+  --color-destructive-foreground: #FFFFFF;
+
+  /* Corner Nook named tokens available in Tailwind */
+  --color-cn-canvas: var(--cn-canvas);
+  --color-cn-surface: var(--cn-surface);
+  --color-cn-well: var(--cn-well);
+  --color-cn-hairline: var(--cn-hairline);
+  --color-cn-ink: var(--cn-ink);
+  --color-cn-text: var(--cn-text);
+  --color-cn-secondary: var(--cn-secondary);
+  --color-cn-tertiary: var(--cn-tertiary);
+  --color-cn-accent: var(--cn-accent);
+  --color-cn-accent-soft: var(--cn-accent-soft);
+
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'Be Vietnam Pro', sans-serif;
+
+  --radius-sm: 11px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 30px;
+}
+
+/* ═══════════════════════════════════════════════════
+   NATIVE-APP OPTIMIZATIONS
+   ═══════════════════════════════════════════════════ */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none !important;
+  -webkit-user-drag: none;
+}
+
+html, body {
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
+  touch-action: pan-x pan-y;
+  -webkit-text-size-adjust: 100%;
+  height: 100%;
+  background-color: var(--cn-canvas);
+  color: var(--cn-text);
+}
+
+html, body, #root, #root * {
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  touch-action: pan-x pan-y;
+}
+
+#root {
+  height: 100%;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  background-color: var(--cn-canvas);
+}
+
+button, a, nav, header, [role="button"] {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  touch-action: manipulation;
+}
+
+input, textarea, select, [contenteditable="true"], [contenteditable=""] {
+  -webkit-touch-callout: default !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  touch-action: manipulation;
+}
+
+#root input, #root textarea, #root select,
+#root [contenteditable="true"], #root [contenteditable=""] {
+  -webkit-touch-callout: default !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  touch-action: manipulation;
+}
+
+button:active, [role="button"]:active, a:active {
+  transform: scale(0.97);
+  transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.overflow-y-auto, .overflow-x-auto, .overflow-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+@layer base {
+  * {
+    border-color: var(--cn-hairline);
+  }
+  body {
+    background-color: var(--cn-canvas);
+    color: var(--cn-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--cn-ink);
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+}
+
+/* Corner Nook utility classes — borderless, shadowless white surfaces on cool mist */
+.cn-canvas {
+  background-color: var(--cn-canvas) !important;
+  background-image: none !important;
+}
+
+.cn-surface {
+  background-color: var(--cn-surface);
+  color: var(--cn-text);
+  border: none;
+  box-shadow: none;
+}
+
+.cn-well {
+  background-color: var(--cn-well);
+  color: var(--cn-text);
+  border: none;
+  box-shadow: none;
+}
+
+.cn-card {
+  background-color: var(--cn-surface);
+  color: var(--cn-text);
+  border-radius: 30px;
+  border: none;
+  box-shadow: none;
+}
+
+.cn-tile {
+  background-color: var(--cn-surface);
+  color: var(--cn-text);
+  border-radius: 26px;
+  border: none;
+  box-shadow: none;
+}
+
+.cn-pill-ink {
+  background-color: var(--cn-ink);
+  color: var(--cn-ink-inverse);
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.cn-pill-accent {
+  background-color: var(--cn-accent);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.cn-dock-fade {
+  background: linear-gradient(
+    to top,
+    var(--cn-canvas) 0%,
+    var(--cn-canvas) 35%,
+    transparent 100%
+  );
+}
+
+/* Flat solid canvas — override legacy gradient utility */
+.bg-background {
+  background-color: var(--cn-canvas) !important;
+  background-image: none !important;
+}
+
+/* Flatten legacy glass classes into crisp Corner Nook borderless surfaces */
+.glass, .glass-strong, .glass-card {
+  background: var(--cn-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+}
+html.dark .glass, html.dark .glass-strong, html.dark .glass-card {
+  background: var(--cn-surface);
+  border: none;
+  box-shadow: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark mode harmony for legacy Tailwind utility classes still present in deep views */
+html.dark .bg-white { background-color: var(--cn-surface) !important; }
+html.dark .bg-gray-50, html.dark .bg-slate-50 { background-color: var(--cn-canvas) !important; }
+html.dark .bg-gray-100, html.dark .bg-slate-100 { background-color: var(--cn-well) !important; }
+html.dark .bg-gray-200, html.dark .bg-slate-200 { background-color: #2F343C !important; }
+
+html.dark .text-gray-900, html.dark .text-slate-900 { color: var(--cn-ink) !important; }
+html.dark .text-gray-800, html.dark .text-slate-800 { color: var(--cn-ink) !important; }
+html.dark .text-gray-700, html.dark .text-slate-700 { color: var(--cn-text) !important; }
+html.dark .text-gray-600, html.dark .text-slate-600 { color: var(--cn-secondary) !important; }
+html.dark .text-gray-500, html.dark .text-slate-500 { color: var(--cn-secondary) !important; }
+html.dark .text-gray-400, html.dark .text-slate-400 { color: var(--cn-tertiary) !important; }
+
+html.dark .border-gray-100, html.dark .border-gray-200, html.dark .border-slate-100, html.dark .border-slate-200 {
+  border-color: var(--cn-hairline) !important;
+}
+
+html.dark input[type="text"],
+html.dark input[type="number"],
+html.dark input[type="search"],
+html.dark input[type="password"],
+html.dark input[type="date"],
+html.dark textarea,
+html.dark select {
+  background-color: var(--cn-well) !important;
+  color: var(--cn-ink) !important;
+  border-color: transparent !important;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible {
+  box-shadow: 0 0 0 2.5px var(--cn-accent);
+  outline: none;
+}
+
+/* Strip legacy card shadows and convert chrome blue/purple gradients cleanly on Corner Nook surfaces */
+.pephan-phone main .shadow-sm,
+.pephan-phone main .shadow,
+.pephan-phone main .shadow-md,
+.pephan-phone main .shadow-lg,
+.pephan-phone main .shadow-xl {
+  box-shadow: none !important;
+}
+
+/* Corner Nook rounded headings inside main content */
+.pephan-phone main h1,
+.pephan-phone main h2,
+.pephan-phone main h3 {
+  font-family: var(--font-display);
+}
+
+/* Print Styles */
+@media print {
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    box-shadow: none !important;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+  th { background-color: #f3f4f6 !important; -webkit-print-color-adjust: exact; }
+}
+
+.print-only { display: none; }
+
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes glow-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(255,85,51,0.7); }
+  60%  { box-shadow: 0 0 0 6px rgba(255,85,51,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,85,51,0); }
+}
+.animate-glow-ring {
+  animation: glow-ring 0.9s ease-in-out 3;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE — Desktop stage (cool mist frame)
+   ═══════════════════════════════════════════════════ */
+@media (min-width: 640px) {
+  html {
+    background: #DFE2E8;
+  }
+  html.dark {
+    background: #08090B;
+  }
+  .pephan-phone {
+    box-shadow: 0 24px 70px rgba(21, 23, 28, 0.14);
+  }
+  html.dark .pephan-phone {
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  }
+}
+
+@media (orientation: landscape) {
+  html, html.dark {
+    background: var(--cn-canvas) !important;
+  }
+  .pephan-stage {
+    display: block !important;
+  }
+  .pephan-phone {
+    position: fixed !important;
+    inset: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    box-shadow: none !important;
+  }
+  #root { padding: 0 !important; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .pephan-phone header {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+  }
+  .pephan-phone main {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

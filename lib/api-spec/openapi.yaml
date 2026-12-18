@@ -1,0 +1,401 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: workers
+    description: Worker management
+  - name: garden-owners
+    description: Garden owner management
+  - name: records
+    description: Harvest record management
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /workers:
+    get:
+      operationId: getWorkers
+      tags: [workers]
+      summary: List workers
+      responses:
+        "200":
+          description: List of workers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Worker"
+    post:
+      operationId: createWorker
+      tags: [workers]
+      summary: Create a worker
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateWorkerBody"
+      responses:
+        "201":
+          description: Created worker
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Worker"
+
+  /workers/{id}:
+    put:
+      operationId: updateWorker
+      tags: [workers]
+      summary: Update a worker
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateWorkerBody"
+      responses:
+        "200":
+          description: Updated worker
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Worker"
+    delete:
+      operationId: deleteWorker
+      tags: [workers]
+      summary: Delete a worker
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /garden-owners:
+    get:
+      operationId: getGardenOwners
+      tags: [garden-owners]
+      summary: List garden owners
+      responses:
+        "200":
+          description: List of garden owners
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GardenOwner"
+    post:
+      operationId: createGardenOwner
+      tags: [garden-owners]
+      summary: Create a garden owner
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGardenOwnerBody"
+      responses:
+        "201":
+          description: Created garden owner
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GardenOwner"
+
+  /garden-owners/{id}:
+    put:
+      operationId: updateGardenOwner
+      tags: [garden-owners]
+      summary: Update a garden owner
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGardenOwnerBody"
+      responses:
+        "200":
+          description: Updated garden owner
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GardenOwner"
+    delete:
+      operationId: deleteGardenOwner
+      tags: [garden-owners]
+      summary: Delete a garden owner
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /records:
+    get:
+      operationId: getRecords
+      tags: [records]
+      summary: List harvest records
+      parameters:
+        - name: workerId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: gardenOwnerId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: jobType
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of harvest records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HarvestRecord"
+    post:
+      operationId: createRecord
+      tags: [records]
+      summary: Create or upsert a harvest record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRecordBody"
+      responses:
+        "201":
+          description: Created/upserted harvest record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HarvestRecord"
+
+  /records/{id}:
+    put:
+      operationId: updateRecord
+      tags: [records]
+      summary: Update a harvest record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRecordBody"
+      responses:
+        "200":
+          description: Updated harvest record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HarvestRecord"
+    delete:
+      operationId: deleteRecord
+      tags: [records]
+      summary: Delete a harvest record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    Worker:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        name:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - userId
+        - name
+        - createdAt
+
+    CreateWorkerBody:
+      type: object
+      properties:
+        name:
+          type: string
+      required:
+        - name
+
+    GardenOwner:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        name:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - userId
+        - name
+        - createdAt
+
+    CreateGardenOwnerBody:
+      type: object
+      properties:
+        name:
+          type: string
+      required:
+        - name
+
+    WorkerInfo:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        createdAt:
+          type: string
+
+    GardenOwnerInfo:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        createdAt:
+          type: string
+
+    HarvestRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        workerId:
+          type: integer
+        gardenOwnerId:
+          type: integer
+        date:
+          type: string
+        columns:
+          type: array
+          items:
+            type: array
+            items:
+              type: number
+        totalKg:
+          type: number
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+        worker:
+          $ref: "#/components/schemas/WorkerInfo"
+        gardenOwner:
+          $ref: "#/components/schemas/GardenOwnerInfo"
+      required:
+        - id
+        - userId
+        - workerId
+        - gardenOwnerId
+        - date
+        - columns
+        - totalKg
+        - createdAt
+        - updatedAt
+
+    CreateRecordBody:
+      type: object
+      properties:
+        workerId:
+          type: integer
+        gardenOwnerId:
+          type: integer
+        date:
+          type: string
+        columns:
+          type: array
+          items:
+            type: array
+            items:
+              type: number
+        jobType:
+          type: string
+      required:
+        - workerId
+        - gardenOwnerId
+        - date
+        - columns

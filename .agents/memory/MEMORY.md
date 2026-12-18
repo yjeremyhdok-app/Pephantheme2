@@ -1,0 +1,1 @@
+- [Work-period feature](work-period-feature.md) — "Kết thúc đợt làm" stores period date-ranges only (no attendance snapshot); attendance key stays cumulative.

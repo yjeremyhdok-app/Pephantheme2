@@ -1,0 +1,17 @@
+{
+  "name": "pephan-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "artifacts/pephan",
+    "lib/api-client-react",
+    "lib/api-zod"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=artifacts/pephan",
+    "build": "npm run build --workspace=artifacts/pephan",
+    "serve": "npm run serve --workspace=artifacts/pephan",
+    "typecheck": "npm run typecheck --workspace=artifacts/pephan"
+  }
+}
